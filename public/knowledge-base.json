@@ -1,0 +1,171 @@
+﻿{
+  "nodes": [
+    {
+      "id": "renewable_energy",
+      "label": "Возобновляемая энергия",
+      "type": "concept",
+      "description": "Энергия из возобновляемых природных источников"
+    },
+    {
+      "id": "solar_power",
+      "label": "Солнечная энергетика",
+      "type": "concept",
+      "description": "Преобразование солнечного излучения в электричество"
+    },
+    {
+      "id": "wind_power",
+      "label": "Ветроэнергетика",
+      "type": "concept",
+      "description": "Использование кинетической энергии воздушных масс"
+    },
+    {
+      "id": "solar_panel",
+      "label": "Солнечная панель",
+      "type": "property",
+      "description": "Устройство из кремниевых фотоэлементов"
+    },
+    {
+      "id": "wind_turbine",
+      "label": "Ветрогенератор",
+      "type": "property",
+      "description": "Большая турбина с лопастями для выработки энергии"
+    },
+    {
+      "id": "sunlight",
+      "label": "Солнечный свет",
+      "type": "property",
+      "description": "Поток фотонов от солнца"
+    },
+    {
+      "id": "wind",
+      "label": "Ветер",
+      "type": "property",
+      "description": "Движение воздуха в атмосфере"
+    },
+    {
+      "id": "electricity",
+      "label": "Электричество",
+      "type": "concept",
+      "description": "Электрический ток для питания сетей"
+    },
+    {
+      "id": "battery_storage",
+      "label": "Накопитель энергии",
+      "type": "property",
+      "description": "Литий-ионные или проточные батареи большой емкости"
+    },
+    {
+      "id": "smart_grid",
+      "label": "Умная сеть (Smart Grid)",
+      "type": "concept",
+      "description": "Автоматизированная сеть распределения энергии"
+    },
+    {
+      "id": "ev_charging",
+      "label": "Зарядка электромобилей",
+      "type": "concept",
+      "description": "Инфраструктура для подзарядки электротранспорта"
+    },
+    {
+      "id": "carbon_neutral",
+      "label": "Углеродная нейтральность",
+      "type": "rule",
+      "description": "Полное отсутствие выбросов парниковых газов"
+    },
+    {
+      "id": "eco_subsidy",
+      "label": "Экологическая субсидия",
+      "type": "rule",
+      "description": "Государственная поддержка зеленых технологий"
+    },
+    {
+      "id": "green_city",
+      "label": "Зеленый город",
+      "type": "concept",
+      "description": "Городская среда с нулевым углеродным следом"
+    },
+    {
+      "id": "climate_action",
+      "label": "Борьба с изменением климата",
+      "type": "rule",
+      "description": "Глобальный стратегический приоритет развития"
+    }
+  ],
+  "edges": [
+    {
+      "from": "solar_power",
+      "to": "renewable_energy",
+      "relation": "is_a"
+    },
+    {
+      "from": "wind_power",
+      "to": "renewable_energy",
+      "relation": "is_a"
+    },
+    {
+      "from": "solar_power",
+      "to": "solar_panel",
+      "relation": "uses"
+    },
+    {
+      "from": "wind_power",
+      "to": "wind_turbine",
+      "relation": "uses"
+    },
+    {
+      "from": "solar_panel",
+      "to": "sunlight",
+      "relation": "requires"
+    },
+    {
+      "from": "wind_turbine",
+      "to": "wind",
+      "relation": "requires"
+    },
+    {
+      "from": "solar_power",
+      "to": "electricity",
+      "relation": "produces"
+    },
+    {
+      "from": "wind_power",
+      "to": "electricity",
+      "relation": "produces"
+    },
+    {
+      "from": "electricity",
+      "to": "battery_storage",
+      "relation": "stores_in"
+    },
+    {
+      "from": "electricity",
+      "to": "smart_grid",
+      "relation": "distributed_via"
+    },
+    {
+      "from": "smart_grid",
+      "to": "ev_charging",
+      "relation": "powers"
+    },
+    {
+      "from": "renewable_energy",
+      "to": "carbon_neutral",
+      "relation": "leads_to"
+    },
+    {
+      "from": "carbon_neutral",
+      "to": "eco_subsidy",
+      "relation": "triggers"
+    },
+    {
+      "from": "eco_subsidy",
+      "to": "green_city",
+      "relation": "builds"
+    },
+    {
+      "from": "green_city",
+      "to": "climate_action",
+      "relation": "supports"
+    }
+  ]
+}
