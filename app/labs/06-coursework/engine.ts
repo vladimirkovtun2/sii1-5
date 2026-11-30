@@ -409,8 +409,9 @@ export function analyzeUrgentTasks(
 
     explanation.push(`Найдено срочных задач: ${urgent.length}.`);
     const items: UrgentItem[] = urgent.slice(0, 5).map(({ task, urgency }) => {
-        const facts = new Set<string>(baseFactsForTask(task, kb, now));
-        const best = filterAndRank(kb, task.requiredSkills, task.projectId, facts, { ...params, maxRecommendations: 1 }, explanation)[0] ?? null;
+        // полный прямой вывод, как в анализе задачи, чтобы скоринг был согласован
+        const { facts } = forwardChain(baseFactsForTask(task, kb, now), kb.rules);
+        const best = filterAndRank(kb, task.requiredSkills, task.projectId, new Set(facts), { ...params, maxRecommendations: 1 }, explanation)[0] ?? null;
         return { task, urgency, bestCandidate: best };
     });
     return { items, explanation };
